@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · One-pager</title>
+<!--
+  Fill every {{…}} placeholder, follow the rule in each section's comment, and delete the comments.
+  Only the header and Summary are required. Keep each other section only when the size calls for it and it says something no other section does.
+  For A4, change `size: letter` and the .page width and height to 210mm × 297mm.
+-->
+<style>
+  :root {
+    --ink: #1c2330;
+    --muted: #5b6575;
+    --rule: #d9dee6;
+    --tint: #f2f5f9;
+    --accent: #1f5fae;
+    --accent-tint: #e7eff9;
+    --warn: #9a5b00;
+    --warn-tint: #fbf1e2;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink); }
+  body {
+    font: 9pt/1.38 var(--sans);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 8.5in;
+    height: 11in;
+    padding: 0.45in 0.5in 0.4in;
+    display: flex;
+    flex-direction: column;
+    gap: 0.13in;
+  }
+  h1, h2, h3, p, ul, ol { margin: 0; }
+  ul, ol { padding-left: 1.1em; }
+  li + li { margin-top: 0.2em; }
+
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 0.1in; }
+  .meta { display: flex; gap: 0.6em; align-items: center; color: var(--muted); font-size: 8pt; letter-spacing: 0.04em; text-transform: uppercase; }
+  .status { color: var(--accent); background: var(--accent-tint); border-radius: 3px; padding: 0.1em 0.5em; font-weight: 600; }
+  h1 { font-size: 19pt; line-height: 1.15; margin-top: 0.06in; letter-spacing: -0.01em; }
+  .value-line { font-size: 11pt; color: var(--muted); margin-top: 0.05in; }
+
+  h2 { font-size: 8pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.06in; }
+  section { break-inside: avoid; }
+
+  .summary { background: var(--tint); border-left: 3px solid var(--accent); padding: 0.1in 0.14in; font-size: 10pt; line-height: 1.42; }
+
+  .cols { display: grid; gap: 0.2in; }
+  .cols-2 { grid-template-columns: 1.15fr 1fr; }
+  .cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .stack { display: flex; flex-direction: column; gap: 0.12in; }
+
+  .outcomes { list-style: none; padding: 0; counter-reset: o; }
+  .outcomes li { counter-increment: o; display: grid; grid-template-columns: 1.4em 1fr; }
+  .outcomes li::before { content: counter(o); font-weight: 700; color: var(--accent); }
+  .outcomes b { display: block; }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(1in, 1fr)); gap: 0.08in; }
+  .tile { border: 1px solid var(--rule); border-radius: 4px; padding: 0.08in 0.1in; }
+  .tile .num { font-size: 15pt; font-weight: 700; line-height: 1.1; color: var(--accent); }
+  .tile .label { font-size: 8.5pt; color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th, td { text-align: left; vertical-align: top; padding: 0.04in 0.06in; border-bottom: 1px solid var(--rule); }
+  th { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+
+  figure { margin: 0; border: 1px solid var(--rule); border-radius: 4px; padding: 0.06in 0.1in; }
+  figure svg { display: block; width: 100%; height: auto; max-height: 1in; }
+  figcaption { font-size: 8pt; color: var(--muted); margin-top: 0.04in; }
+
+  .scope { margin: 0; }
+  .scope dt { font-weight: 600; }
+  .scope dd { margin: 0 0 0.04in; }
+  .timeline { list-style: none; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 0.48in 1fr; gap: 0.06in; }
+  .timeline .when { color: var(--muted); font-weight: 600; }
+
+  .asks { background: var(--warn-tint); border-left: 3px solid var(--warn); padding: 0.1in 0.16in; }
+  .asks h2 { color: var(--warn); }
+
+  footer { margin-top: 0.04in; border-top: 1px solid var(--rule); padding-top: 0.06in; font-size: 7.5pt; color: var(--muted); display: flex; justify-content: space-between; gap: 1em; }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header>
+    <!-- Project or team, a status from the source (Proposed, Approved, In progress, Done, Paused, Closed), and the date prepared. -->
+    <p class="meta"><span>{{PROJECT}}</span><span class="status">{{STATUS}}</span><span>{{DATE}}</span></p>
+    <!-- The change in plain words, at most 8 words. Not a code name. -->
+    <h1>{{TITLE}}</h1>
+    <!-- One sentence: who gets what benefit. -->
+    <p class="value-line">{{VALUE_LINE}}</p>
+  </header>
+
+  <section class="summary">
+    <!-- At most 3 sentences, under 75 words: the problem, what this delivers, and the value, in that order. Someone who reads only this knows whether to care. -->
+    <h2>Executive summary</h2>
+    <p>{{EXECUTIVE_SUMMARY}}</p>
+  </section>
+
+  <div class="cols cols-2">
+    <div class="stack">
+      <section>
+        <!-- Who is affected today and how, in 2–3 sentences; delete when the summary or the before column already says it. Use a fact from the source: a count, a cost, a time, an incident. -->
+        <h2>The problem today</h2>
+        <p>{{PROBLEM}}</p>
+      </section>
+      <section>
+        <!-- 3–5 outcomes a person would notice, each a bold phrase and one plain sentence. Group the spec's criteria; never list tasks or files. -->
+        <h2>What we're delivering</h2>
+        <ol class="outcomes">
+          <li><span><b>{{OUTCOME_1}}</b>{{OUTCOME_1_DETAIL}}</span></li>
+          <li><span><b>{{OUTCOME_2}}</b>{{OUTCOME_2_DETAIL}}</span></li>
+          <li><span><b>{{OUTCOME_3}}</b>{{OUTCOME_3_DETAIL}}</span></li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section>
+        <!-- 2–4 tiles, each a measure from the source with a short label ("3 min · until visitors reach the backup"). Delete the tiles when they would repeat the summary's numbers, or when the source has no measure. -->
+        <h2>Why it matters</h2>
+        <div class="tiles">
+          <div class="tile"><div class="num">{{METRIC_1}}</div><div class="label">{{METRIC_1_LABEL}}</div></div>
+          <div class="tile"><div class="num">{{METRIC_2}}</div><div class="label">{{METRIC_2_LABEL}}</div></div>
+        </div>
+      </section>
+      <section>
+        <!-- 2–4 rows: the same situation today and after this ships. For finished work, head the first column Before. -->
+        <table>
+          <thead><tr><th>Today</th><th>After</th></tr></thead>
+          <tbody>
+            <tr><td>{{BEFORE_1}}</td><td>{{AFTER_1}}</td></tr>
+            <tr><td>{{BEFORE_2}}</td><td>{{AFTER_2}}</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <!-- Optional. Keep only when one picture explains the change faster than words: before and after, or a flow of at most five labeled boxes, as inline SVG using the page's colors. Delete otherwise. -->
+  <figure>
+    {{FIGURE_SVG}}
+    <figcaption>{{FIGURE_CAPTION}}</figcaption>
+  </figure>
+
+  <div class="cols cols-3">
+    <section>
+      <!-- What is included and what is deliberately left out, 1–3 items each, from the spec's scope and non-goals. -->
+      <h2>Scope</h2>
+      <dl class="scope">
+        <dt>Included</dt><dd>{{IN_SCOPE}}</dd>
+        <dt>Not included</dt><dd>{{OUT_OF_SCOPE}}</dd>
+      </dl>
+    </section>
+    <section>
+      <!-- 2–5 milestones from the plan, each with a date or relative time. With no dates in the source, list the order and write "Not yet estimated". -->
+      <h2>Timeline</h2>
+      <ol class="timeline">
+        <li><span class="when">{{WHEN_1}}</span><span>{{MILESTONE_1}}</span></li>
+        <li><span class="when">{{WHEN_2}}</span><span>{{MILESTONE_2}}</span></li>
+      </ol>
+    </section>
+    <section>
+      <!-- The 2–3 risks a reader would worry about, each with its safeguard, in plain words. -->
+      <h2>Risks and safeguards</h2>
+      <ul>
+        <li><b>{{RISK_1}}</b> {{SAFEGUARD_1}}</li>
+        <li><b>{{RISK_2}}</b> {{SAFEGUARD_2}}</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="asks">
+    <!-- The decisions or support needed from the reader, each with the recommended answer. Delete when nothing is needed. -->
+    <h2>What we need</h2>
+    <ul>
+      <li>{{ASK_1}}</li>
+    </ul>
+  </section>
+
+  <footer>
+    <!-- Where the page came from, so a reader can find the full detail. -->
+    <span>Based on {{SOURCE}}</span>
+    <span>{{CONTACT}}</span>
+  </footer>
+
+</main>
+</body>
+</html>
