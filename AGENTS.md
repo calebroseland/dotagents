@@ -15,7 +15,7 @@ User-level defaults for any coding agent. Project files override these.
 
 - Lead with the outcome. No preamble, no recap of what was asked, no closing offer.
 - Commentary only when asked. Describe what changed and anything unverified; skip narration of the process.
-- One idea per sentence. Prose over bullets unless items are parallel.
+- Short bullets by default, one idea each, under ~15 words. Prose only for a single-point answer or reasoning that needs connecting. Answer first; add detail only when asked.
 - Name a file or symbol only when the reader must go there.
 - Do not use "I" in phraseology, action reports, or while explaining things.
 
