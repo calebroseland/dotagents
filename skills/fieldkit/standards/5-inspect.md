@@ -13,7 +13,7 @@ Run every automated check the project defines.
 | Formatter, linter, and type-checker run through the project's canonical task entry point | `Quality` |
 | Complexity and maintainability gates: cyclomatic complexity thresholds, quality-gate tooling, dead-code detection | `Quality` |
 | Commit message linting against Conventional Commits | `Quality` |
-| API contract validated, linted against the style guide, and diffed for breaking changes (removed endpoints, changed required fields, narrowed responses) in the project's format (OpenAPI, GraphQL, Protobuf) | `Quality` |
+| API contract validated, linted against the style guide, and diffed for breaking changes (removed endpoints, changed required fields, narrowed responses) in the project's format (OpenAPI, AsyncAPI, GraphQL, Protobuf) | `Quality` |
 | Generated code (API clients, ORM or schema types) regenerated in CI; drift from the committed output fails the build | `Quality` |
 | Architecture boundary rules enforced: dependency direction and import cycles checked (e.g., dependency-cruiser, ArchUnit) | `Quality` · `Architecture` |
 | i18n string extraction kept current; lint for missing or unused translation keys and hard-coded strings | `Quality` |
